@@ -1,0 +1,37 @@
+[
+  {
+    "original": "loss_combined_plot(1).png",
+    "path": "docs/assets/loss_combined_plot.png",
+    "sha256": "6fd143cac60f7d814f657f9199808368b10582d2990654aadeb076976995e7ea"
+  },
+  {
+    "original": "detection_log(1).csv",
+    "path": "examples/detection_log.csv",
+    "sha256": "799effd73b629505dd17bad61794de5af375789a4ed41638d2375a8c1c0cdb72"
+  },
+  {
+    "original": "電資_衛信文_智慧手機偵測pdf (1).pdf",
+    "path": "docs/reports/capstone_report_zh-TW.pdf",
+    "sha256": "b0f412d722e9a6825ead21979240b7fb8da4705d82a8f5272693555d018a4212"
+  },
+  {
+    "original": "電資_海報_智慧手機偵測_1113new (1).pdf",
+    "path": "docs/reports/capstone_poster_zh-TW.pdf",
+    "sha256": "acc13f5705b730e81e61abd882f64829b54bfed5187d26a616ed22844a87e42b"
+  },
+  {
+    "original": "電資_衛信文_智慧手機偵測(1) (1).docx",
+    "path": "docs/reports/capstone_report_zh-TW.docx",
+    "sha256": "f08506baa03d7a863d5706d65181fd13de951c24941ebc891c921d146ecab748"
+  },
+  {
+    "original": "video1(1).mp4",
+    "path": "media/input_demo.mp4",
+    "sha256": "c2bf6160cedfdfed94c7dce4b46dd993b483afef05562a6034ba8f815c63c80f"
+  },
+  {
+    "original": "output_detected(1).mp4",
+    "path": "media/output_demo.mp4",
+    "sha256": "696f9223954db5dc6a6e76628f28720aa0e434ea8debc60ac39a352490bebbbe"
+  }
+]
