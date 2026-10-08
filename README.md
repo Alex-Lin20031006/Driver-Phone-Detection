@@ -2,7 +2,7 @@
 
 **A YOLO-based undergraduate capstone for detecting driver phone-use cues in recorded video.**
 
-Developed as the *智慧手機偵測* project at the Department of Electrical and Computer Engineering, Tamkang University. This repository organizes the supplied training scripts, desktop application, demonstration recordings, detection log, report, and poster. Large recordings are distributed as release assets.
+Developed as the *智慧手機偵測* project at the Department of Electrical and Computer Engineering, Tamkang University. This repository organizes the training scripts, desktop application and detection log. The accompanying complete ZIP also contains the supplied demonstration recordings, report and poster.
 
 > [!IMPORTANT]
 > The custom trained **`best.pt` and labeled dataset are not included**. You can review the supplied results immediately, but reproducing custom-class inference requires those assets or a new training run. The supplied `yolov8m.pt` and `yolo11n.pt` contain COCO model metadata; they are not substitutes for this project's custom checkpoint and are not redistributed here.
@@ -14,21 +14,21 @@ The research goal is to identify visual cues associated with drivers holding pho
 | Capability | Status / evidence |
 |---|---|
 | YOLO training and loss plotting | Implemented in the supplied scripts; reorganized into CLI commands |
-| Recorded-video inference | Implemented; original output recording and log included |
+| Recorded-video inference | Implemented; original log included; recording in complete ZIP |
 | Tkinter file selection | Implemented; reorganized GUI selects both model and video |
 | Bounding boxes, scores, MP4 and CSV export | Implemented |
-| CLI configuration and background GUI processing | Added during repository organization; validation scope below |
-| Live-camera stream, alerts, event tracking | **planned** |
+| Training profiles, resume and held-out evaluation | Added in v0.2; synthetic API tests; custom model/data required |
+| Frame logs, run summaries and consecutive detection events | Added in v0.2; scene-level review candidates |
+| GUI progress and cancellation | Added in v0.2; physical desktop validation pending |
+| Live-camera stream, alerts, person-level tracking | **planned** |
 | Raspberry Pi / edge deployment | **planned**; no implementation or benchmark supplied |
 | Reliable phone-use decisions across real roads | **planned** evaluation; box detections alone do not establish a violation |
 
-## Preview and original deliverables
+## Original deliverables and availability
 
-- [Original input video](https://github.com/Alex-Lin20031006/Driver-Phone-Detection/releases/download/v0.1.0/input_demo.mp4) and [annotated output video](https://github.com/Alex-Lin20031006/Driver-Phone-Detection/releases/download/v0.1.0/output_demo.mp4) — downloadable files; GitHub may not play them inline.
-- [Example CSV](examples/detection_log.csv) — 1,882 detection rows: 941 `driver` and 941 `no_phone`; this sample contains no `phone` detections and is not an accuracy benchmark.
-- [Report (Traditional Chinese)](docs/reports/capstone_report_zh-TW.pdf), [editable report](docs/reports/capstone_report_zh-TW.docx), and [poster](docs/reports/capstone_poster_zh-TW.pdf).
-
-![Supplied training and validation loss curves](docs/assets/loss_combined_plot.png)
+- [Example CSV](examples/detection_log.csv): 1,882 detection rows, with 941 `driver` and 941 `no_phone` detections. This is not an accuracy benchmark.
+- The original report, poster, loss figure and demonstration videos are supplied in the accompanying complete project ZIP. Binary attachment upload to GitHub is pending; the source repository does not yet contain those files.
+- Extract the complete ZIP to use the example `media/input_demo.mp4` paths, or replace them with the path to your own recorded video.
 
 > [!NOTE]
 > The report quotes approximately **0.93 mAP50** and **0.65 mAP50–95**. These are historical, report-stated values, not independently reproduced results. Raw `results.csv`, the matching checkpoint, environment versions, and test dataset are missing. See [evidence and discrepancies](docs/EVIDENCE.md).
@@ -55,8 +55,7 @@ The Tkinter GUI and command line share the same inference function. Model metada
 Use Python 3.10 or newer in an isolated environment; Python 3.11/3.12 is a practical starting point. The original environment was not supplied, so dependency ranges are compatibility targets rather than a historical lockfile.
 
 ```bash
-git clone https://github.com/Alex-Lin20031006/Driver-Phone-Detection.git
-cd Driver-Phone-Detection
+# Run inside the downloaded/cloned repository directory.
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -81,17 +80,30 @@ Start with `--device cpu`. Apple Silicon users may try `--device mps`; use CPU i
 
 1. Obtain your original, trusted custom `best.pt`, or train a new one below.
 2. Place it in `models/best.pt` (ignored by Git).
-3. Download `input_demo.mp4` from the release into `media/` (or use your own recorded video).
-4. Run either interface:
+3. Run either interface:
 
 ```bash
 driver-phone detect --weights models/best.pt --source media/input_demo.mp4 --output outputs/demo-01 --device cpu
 driver-phone gui --device cpu
 ```
 
-The CLI defaults to confidence `0.7`. Add `--conf 0.5` to experiment, or `--show` for an OpenCV preview; press **q** in that preview to stop early. Each run needs a **new output directory**, preventing accidental overwrite. The GUI creates a timestamped directory and stays responsive while processing; preview is available through the CLI, while the GUI saves results for later viewing.
+The CLI defaults to confidence `0.7`. Add `--conf 0.5` to experiment, or `--show` for an OpenCV preview; press **q** in that preview to stop early. Each run needs a **new output directory**, preventing accidental overwrite. The GUI creates a timestamped directory, shows progress and supports safe cancellation; preview is available through the CLI, while the GUI saves results for later viewing.
 
-Outputs are `output_detected.mp4` and `detection_log.csv`. Video export contains annotated frames **without audio**. CSV coordinates are pixel positions in the source frame. `Frame` starts at zero. One row represents one detected box; a frame with no detections has no CSV row. Confidence is a model score, not proof that an event occurred. The writer preserves the source's nominal FPS, not variable-frame-rate timestamps.
+Outputs include `output_detected.mp4`, `detection_log.csv`, `frames.csv`, `events.json`, `summary.json` and `run.json`. Add `--no-video` to skip drawing/encoding. `frames.csv` includes negative frames. Cancelled or failed runs may retain partial files; inspect `run.json`. OpenCV may not distinguish EOF from decode failure. Video export contains annotated frames **without audio**. CSV coordinates are pixel positions in the source frame. `Frame` starts at zero. One row represents one detected box; a frame with no detections has no CSV row. Confidence is a model score, not proof that an event occurred. The writer preserves the source's nominal FPS, not variable-frame-rate timestamps.
+
+## New engineering workflows (v0.2)
+
+```bash
+driver-phone train --data datasets/driver-phone/data.yaml --config configs/mac_m2.json
+driver-phone resume --weights runs/detect/mac-baseline/weights/last.pt --device mps
+driver-phone evaluate --weights models/best.pt --data datasets/driver-phone/data.yaml --split test --output outputs/test-01
+driver-phone detect --weights models/best.pt --source media/input_demo.mp4 --output outputs/review-01 --event-class phone --event-seconds 1.0
+```
+
+Read the [training guide](docs/TRAINING_GUIDE.md) and [practical applications](docs/APPLICATIONS.md). All maintained modules have English docstrings/comments. The underlying neural network remains Ultralytics YOLOv8; this update improves experiment management and application code.
+
+> [!NOTE]
+> Events are opt-in, consecutive scene-level detections of an exact model label. They do not track a specific person or determine a violation. Real-model validation remains pending.
 
 ## Train and plot losses
 
@@ -122,12 +134,15 @@ driver-phone detect --weights runs/detect/train/weights/best.pt --source media/i
 |---|---|
 | `src/driver_phone_detection/` | CLI, shared video inference, GUI, plotting |
 | `legacy/` | Original scripts, with embedded API key removed; historical reference only |
+| `configs/` | Mac starting profile and historical-script settings |
+| `docs/TRAINING_GUIDE.md` | Training, resume, evaluation and terminology |
+| `docs/APPLICATIONS.md` | Available workflows and planned extensions |
 | `docs/EVIDENCE.md` | Provenance, parameter conflicts, missing reproducibility assets |
-| `docs/reports/` | Original report, editable report and poster |
-| `docs/assets/` | Original loss figure |
+| `docs/reports/` (complete ZIP) | Original report, editable report and poster |
+| `docs/assets/` (complete ZIP) | Original loss figure |
 | `docs/asset_manifest.json` | Original-to-organized filenames and SHA-256 checksums |
 | `examples/detection_log.csv` | Supplied detection output |
-| `media/` | Instructions for downloading demonstration videos from Releases |
+| `media/` | Video instructions; original videos in complete ZIP |
 | `models/` | Instructions for supplying a custom checkpoint |
 | `tests/` | Lightweight validation and mocked inference checks |
 | `pyproject.toml` | Package definition and dependency ranges |
@@ -147,7 +162,7 @@ The report notes restricted capture conditions, including lowered windows and se
 - **planned:** recover matching `best.pt`, dataset version, `args.yaml`, `results.csv`, and a dependency lockfile.
 - **planned:** independent test split and per-class precision/recall/mAP, including failure examples.
 - **planned:** wider lighting, windows/reflections, drivers, and mounted-phone scenarios.
-- **planned:** temporal event aggregation and false-alarm analysis.
+- **planned:** person-associated tracking, gap-tolerant event rules and false-alarm analysis; simple scene-level events are available in v0.2.
 - **planned:** camera streaming, measured throughput and edge-device optimization.
 
 ## Credits and reuse
@@ -161,4 +176,4 @@ No new license has been assigned to the team's work. Upstream libraries, pretrai
 - [Ultralytics training documentation](https://docs.ultralytics.com/modes/train/) — training arguments and Apple Silicon MPS.
 - [Ultralytics prediction documentation](https://docs.ultralytics.com/modes/predict/) — prediction results and confidence configuration.
 - [Ultralytics YOLOv8 documentation](https://docs.ultralytics.com/models/yolov8/).
-- Original report, poster, scripts, and outputs linked above are the primary evidence for this capstone. Upstream documentation explains the API; it does not validate the capstone's reported results.
+- Original report, poster, scripts, and outputs in the complete ZIP are the primary evidence for this capstone. Upstream documentation explains the API; it does not validate the capstone's reported results.

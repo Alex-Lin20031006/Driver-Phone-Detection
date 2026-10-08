@@ -1,3 +1,7 @@
+"""Historical capstone implementation retained for comparison.
+Prefer the documented package commands for configurable paths and safer execution.
+The original path assumptions and import-time behavior remain here.
+"""
 import os
 import cv2
 import random
@@ -53,6 +57,8 @@ def train_model(force_retrain=False):
     version = project.version(3)
     dataset = version.download("yolov8")
 
+    # Historical mismatch: this path is not derived from dataset.location.
+    # The maintained training API accepts the actual local data.yaml path.
     project_dir = os.path.join(os.getcwd(), "cellphone-detector-drivers-6")
     yaml_path = os.path.join(project_dir, "data.yaml")
 

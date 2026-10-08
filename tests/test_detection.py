@@ -19,7 +19,7 @@ class FakeCapture:
         return True
 
     def get(self, prop):
-        return {1: 640, 2: 480, 3: 25}[prop]
+        return {1: 640, 2: 480, 3: 25, 4: 2}[prop]
 
     def read(self):
         return (True, self.frames.pop(0)) if self.frames else (False, None)
@@ -60,6 +60,7 @@ class Box:
 
 
 class FakeModel:
+    names = {1: "phone"}
     def __init__(self, path):
         pass
 
@@ -82,7 +83,7 @@ class DetectionTests(unittest.TestCase):
     def test_csv_rows_and_resource_cleanup(self):
         cv2 = types.SimpleNamespace(
             VideoCapture=FakeCapture, VideoWriter=FakeWriter,
-            CAP_PROP_FRAME_WIDTH=1, CAP_PROP_FRAME_HEIGHT=2, CAP_PROP_FPS=3,
+            CAP_PROP_FRAME_WIDTH=1, CAP_PROP_FRAME_HEIGHT=2, CAP_PROP_FPS=3, CAP_PROP_FRAME_COUNT=4,
             VideoWriter_fourcc=lambda *args: 1, rectangle=lambda *args: None,
             putText=lambda *args: None, FONT_HERSHEY_SIMPLEX=1,
         )
@@ -94,12 +95,14 @@ class DetectionTests(unittest.TestCase):
             source.touch()
             FakeWriter.count = 0
             with patch.dict(sys.modules, {"cv2": cv2, "ultralytics": ultralytics}):
-                result = detect(weights, source, root / "out")
+                result = detect(weights, source, root / "out", event_class="phone", event_seconds=0.08)
             with Path(result["csv"]).open(newline="") as stream:
                 rows = list(csv.reader(stream))
             self.assertEqual(rows, [HEADER,
                                     ["0", "phone", "0.82", "3", "4", "12", "17"],
                                     ["1", "phone", "0.82", "3", "4", "12", "17"]])
+            self.assertEqual(result["event_count"], 1)
+            self.assertEqual(result["frames_with_class"], {"phone": 2})
             self.assertEqual(FakeWriter.count, 2)
             self.assertTrue(FakeCapture.released)
             self.assertTrue(FakeWriter.released)

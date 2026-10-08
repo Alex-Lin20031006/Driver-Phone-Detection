@@ -1,3 +1,7 @@
+"""Historical capstone implementation retained for comparison.
+Prefer the documented package commands for configurable paths and safer execution.
+The original path assumptions and import-time behavior remain here.
+"""
 import cv2
 import random
 import csv
@@ -7,6 +11,7 @@ from tkinter import messagebox
 from ultralytics import YOLO
 
 def run_detection(video_path):
+    """Run the original synchronous GUI inference workflow."""
     # Load the trained YOLOv8 model
     model = YOLO("runs/detect/train/weights/best.pt")
     cap = cv2.VideoCapture(video_path)
@@ -82,6 +87,7 @@ def run_detection(video_path):
                         f"Detection finished.\nVideo saved to: {out_path}\nCSV saved to: {csv_path}")
 
 def browse_file():
+    """Bind the chosen video to the start button."""
     # Open file dialog to select a video file
     file_path = filedialog.askopenfilename(
         title="Select a Video File",

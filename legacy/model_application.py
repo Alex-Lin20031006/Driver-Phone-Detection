@@ -1,3 +1,7 @@
+"""Historical capstone implementation retained for comparison.
+Prefer the documented package commands for configurable paths and safer execution.
+The original path assumptions and import-time behavior remain here.
+"""
 # model_practice.py
 import os
 import cv2
@@ -44,6 +48,8 @@ while cap.isOpened():
         break
 
     frame_count += 1
+    # This historical shortcut can miss brief appearances; the new engine
+    # processes every decoded frame instead.
     if frame_count % 10 != 0:
         continue  # speed up
 

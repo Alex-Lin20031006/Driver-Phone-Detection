@@ -38,3 +38,7 @@ The new CLI trains explicitly and prints the actual run directory. Its output vi
 ## Next evidence needed
 
 Recover the matching custom weights, labeled data with class mapping and permissions, session-aware split manifest, original training outputs and dependency versions. Then run end-to-end inference, GUI checks on the target Mac/Windows system, and a fresh independent evaluation. Preserve unsuccessful cases as well as attractive demo frames.
+
+## v0.2 engineering additions
+
+English comments/docstrings, configurable training, reproducibility records, resume, held-out evaluation, frame logs, scene-level review events, CSV-only mode, and GUI progress/cancellation were added during repository engineering. Synthetic tests exercise application logic and mocked library interfaces; they do not establish real-model accuracy, hardware throughput or physical desktop behavior. Historical files also received explanatory comments.

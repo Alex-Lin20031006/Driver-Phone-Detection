@@ -1,10 +1,13 @@
+"""Validate and render six loss curves using a headless plotting backend."""
 from pathlib import Path
-from .detection import require_file
+from .common import require_file
 
 
 def plot_loss(csv_path, output):
+    """Plot losses without silently replacing existing evidence."""
     import pandas as pd
     import matplotlib
+    # A non-interactive backend also works on servers without a display.
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     df = pd.read_csv(require_file(csv_path))
