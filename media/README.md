@@ -1,3 +1,7 @@
 # Demonstration recordings
 
-Download `input_demo.mp4` and `output_demo.mp4` from the [v0.1.0 release](https://github.com/Alex-Lin20031006/Driver-Phone-Detection/releases/tag/v0.1.0). Put the input here to run the README commands. The complete release ZIP also includes both videos. They are excluded from Git history to keep clones small. SHA-256 checksums are recorded in `docs/asset_manifest.json`.
+The original demonstration input/output videos are part of the earlier project package, but are **not in the GitHub source tree and are not currently available as release assets**.
+
+To run the documented recorded-video workflow, place your own authorized MP4 at `media/input_demo.mp4` or point `driver-phone detect --source` to its path. You also need a trusted compatible custom checkpoint; see [model instructions](../models/README.md).
+
+The original file mapping and recorded checksums are in [docs/asset_manifest.json](../docs/asset_manifest.json). Before distributing the original recordings, confirm participant permission and reuse rights. This repository does not establish live deployment, real-time throughput, or model accuracy.
