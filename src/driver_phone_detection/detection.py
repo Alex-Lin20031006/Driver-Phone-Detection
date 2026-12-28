@@ -1,4 +1,8 @@
-"""Bounded-memory video inference with per-box, per-frame and event records."""
+"""Stream video frames and write per-box, per-frame and optional event records.
+
+Video frames are processed individually; qualifying event records accumulate
+in memory until the run finishes.
+"""
 import csv
 import math
 from collections import Counter
@@ -15,6 +19,7 @@ def detect(weights, source, output, conf=0.7, device='cpu', show=False,
            save_video=True, stop_event=None, progress=None):
     """Process every decoded frame; return paths, counts and completion status.
 
+    Each decoded frame is processed once, including frames with zero boxes.
     event_class is an exact model label, not a hard-coded class ID. Events are
     scene-level review candidates. stop_event is checked between frames and
     progress(done, total) must not manipulate Tk widgets from a worker thread.

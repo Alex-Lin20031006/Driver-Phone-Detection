@@ -1,5 +1,14 @@
 # Changelog
 
+## Repository verification and maintenance
+
+- Extend regression coverage for multiple boxes in one frame, frames with no detections, CSV-only output, encoder-open failure, empty input, invalid FPS, and unknown event classes.
+- Reset test double state for independent resource cleanup assertions.
+- Format training profiles for human review without changing their values.
+- Clarify event-memory behavior and distinguish historical asset checksums from currently tracked evidence.
+
+No production detection, training, or model behavior was changed.
+
 ## 0.2.0 — Engineering and documentation update
 
 - Add English explanations across maintained and historical Python code.

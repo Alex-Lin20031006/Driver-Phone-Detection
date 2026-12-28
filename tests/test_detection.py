@@ -1,3 +1,4 @@
+"""Regression tests for video inference using synthetic model and decoder interfaces."""
 import csv
 import sys
 import tempfile
@@ -13,6 +14,7 @@ class FakeCapture:
     released = False
 
     def __init__(self, unused):
+        type(self).released = False
         self.frames = [object(), object()]
 
     def isOpened(self):
@@ -33,7 +35,8 @@ class FakeWriter:
     count = 0
 
     def __init__(self, *args):
-        pass
+        type(self).released = False
+        type(self).count = 0
 
     def isOpened(self):
         return True

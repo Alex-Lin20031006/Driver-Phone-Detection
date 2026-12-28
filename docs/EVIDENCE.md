@@ -21,6 +21,10 @@ The source code establishes what that script would request, not which configurat
 
 The original download uses Roboflow workspace `test-khc5f`, project `cellphone-detector-drivers-2-fjxu3`, version 3, but then reads a different hard-coded folder `cellphone-detector-drivers-6`. The reorganized training command requires the actual local `data.yaml`, removing this mismatch rather than guessing a dataset location. Dataset availability and permission have not been independently verified.
 
+## Historical asset inventory
+
+The [asset manifest](asset_manifest.json) preserves the original filenames, expected repository paths and recorded source-package checksums. `git_tracked` identifies whether each item is present in the current source tree; `repository_sha256` records the actual tracked bytes where available. Only the sample CSV is currently tracked. Its repository checksum differs from the recorded source-package checksum; the reason for the byte-level discrepancy has not been established. The current CSV was independently decoded and counted: 1,882 rows across 941 distinct frame IDs. No source recording or historical artifact was altered during this review.
+
 ## Historical outputs
 
 - Report-stated mAP50 ≈ 0.93 and mAP50–95 ≈ 0.65 are not independently reproduced. Do not label them accuracy or a verified held-out-test result.

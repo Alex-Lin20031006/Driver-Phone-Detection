@@ -18,7 +18,7 @@ A research prototype for identifying visual cues associated with smartphone use 
 ## Evidence reviewers can inspect now
 
 - The supplied CSV contains **1,882 detected boxes across 941 frames**: 941 `driver` rows and 941 `no_phone` rows. No `phone` rows appear in this sample. This is a detection output, **not** a labeled accuracy test.
-- The eight Python unit tests pass using synthetic frames and mocked model interfaces. They cover input validation, CSV output, output-directory protection, resource cleanup, event boundaries, training configuration, mocked training/resume/evaluation APIs, and cancellation/failure handling.
+- The 13 Python unit tests pass using synthetic frames and mocked model interfaces. They cover input validation, CSV output, output-directory protection, resource cleanup, CSV-only output, multiple boxes versus distinct frames, encoder/decoder failures, event boundaries, training configuration, mocked training/resume/evaluation APIs, and cancellation/failure handling.
 - The historical capstone report states approximately 0.93 mAP50 and 0.65 mAP50–95. These figures have not been reproduced; the training-run configuration, dataset, raw metrics, and matching custom `best.pt` are absent. See [evidence and discrepancies](docs/EVIDENCE.md).
 
 > [!IMPORTANT]
@@ -65,7 +65,7 @@ python -m pip install PyYAML
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The tests above were independently rerun against the checked-in v0.2 source (Python 3.12): **8 tests passed**. They validate software behavior, not model accuracy or hardware throughput.
+The tests above were independently rerun against the checked-in v0.2 source (Python 3.12): **13 tests passed**. They validate software behavior, not model accuracy or hardware throughput.
 
 ### Run recorded-video inference
 
@@ -106,7 +106,7 @@ Read the training command's actual output directory; Ultralytics can choose suff
 | Path | What to review |
 | --- | --- |
 | [src/driver_phone_detection/](src/driver_phone_detection/) | Maintained CLI, inference, GUI, training, plotting and events |
-| [tests/](tests/) | Eight mocked regression tests |
+| [tests/](tests/) | 13 mocked regression tests |
 | [examples/detection_log.csv](examples/detection_log.csv) | Historical recorded-video output |
 | [legacy/](legacy/) | Archived original scripts; historical paths and configuration |
 | [configs/](configs/) | Historical settings and a Mac-oriented starting profile |

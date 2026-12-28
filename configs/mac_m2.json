@@ -1,1 +1,10 @@
-{"model":"yolov8n.pt","batch":4,"device":"mps","workers":0,"cache":false,"seed":42,"deterministic":true,"name":"mac-baseline"}
+{
+  "model": "yolov8n.pt",
+  "batch": 4,
+  "device": "mps",
+  "workers": 0,
+  "cache": false,
+  "seed": 42,
+  "deterministic": true,
+  "name": "mac-baseline"
+}
